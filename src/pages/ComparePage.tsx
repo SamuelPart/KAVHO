@@ -33,7 +33,7 @@ export function ComparePage() {
             return <tr key={key} className={different ? 'compare-different-row' : ''}><th>{key}</th>{items.map((item, index) => <td key={item.id}>{values[index] === '—' ? <span className="spec-na">No especificado</span> : <>{different && <span className="difference-mark"><Check size={11} /></span>}{values[index]}</>}</td>)}</tr>;
           })}
           <tr className="compare-section-row"><td colSpan={items.length + 1}>La experiencia KAVHO</td></tr>
-          {['Garantía local', 'Pago seguro', 'Envíos a todo el Perú'].map((line) => <tr key={line}><th>{line}</th>{items.map((item) => <td key={item.id} className="compare-assurance"><Check size={15} /> Incluido</td>)}</tr>)}
+          {['Garantía local', 'Pago manual por Yape', 'Envíos a todo el Perú'].map((line) => <tr key={line}><th>{line}</th>{items.map((item) => <td key={item.id} className="compare-assurance"><Check size={15} /> Incluido</td>)}</tr>)}
         </tbody></table></div>
         <div className="compare-footer-note"><span>¿Aún tienes dudas?</span><p>Te ayudamos a comparar según el uso que tienes en mente.</p><Link to="/soporte">Habla con una persona del equipo <ArrowRight size={14} /></Link></div>
       </>}

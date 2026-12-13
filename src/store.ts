@@ -22,6 +22,7 @@ export interface CheckoutDraft {
   department?: string;
   province?: string;
   address?: string;
+  reference?: string;
   delivery?: string;
   payment?: string;
 }
@@ -29,6 +30,8 @@ export interface CheckoutDraft {
 export interface OrderRecord {
   code: string;
   date: string;
+  createdAt?: string;
+  expiresAt?: string;
   total: number;
   subtotal?: number;
   discount?: number;
@@ -46,9 +49,8 @@ interface StoreState {
   currency: Currency;
   theme: ThemeName;
   coupon: string;
-  checkoutDraft: CheckoutDraft;
+  checkoutDepartment: string;
   orders: OrderRecord[];
-  lastOrder: OrderRecord | null;
   addToCart: (product: Product, variant?: ProductVariant, quantity?: number) => void;
   updateQuantity: (productId: string, variantSku: string, quantity: number) => void;
   removeFromCart: (productId: string, variantSku: string) => void;
@@ -59,8 +61,7 @@ interface StoreState {
   setCurrency: (currency: Currency) => void;
   setTheme: (theme: ThemeName) => void;
   setCoupon: (coupon: string) => void;
-  updateCheckoutDraft: (values: Partial<CheckoutDraft>) => void;
-  completeOrder: (record: OrderRecord) => void;
+  setCheckoutDepartment: (department: string) => void;
 }
 
 const labelForVariant = (variant?: ProductVariant) => {
@@ -75,9 +76,8 @@ export const useStore = create<StoreState>()(persist((set) => ({
   currency: 'PEN',
   theme: 'clean',
   coupon: '',
-  checkoutDraft: {},
+  checkoutDepartment: 'Lima',
   orders: [],
-  lastOrder: null,
   addToCart: (product, variant, quantity = 1) => set((state) => {
     const variantSku = variant?.sku ?? product.sku;
     const existing = state.cart.find((line) => line.productId === product.id && line.variantSku === variantSku);
@@ -101,11 +101,32 @@ export const useStore = create<StoreState>()(persist((set) => ({
   setCurrency: (currency) => set({ currency }),
   setTheme: (theme) => set({ theme }),
   setCoupon: (coupon) => set({ coupon }),
-  updateCheckoutDraft: (values) => set((state) => ({ checkoutDraft: { ...state.checkoutDraft, ...values } })),
-  completeOrder: (record) => set((state) => ({ lastOrder: record, orders: [record, ...state.orders], cart: [], coupon: '', checkoutDraft: {} }))
+  setCheckoutDepartment: (checkoutDepartment) => set({ checkoutDepartment })
 }), {
   name: 'kavho-store-v1',
+  version: 2,
   storage: createJSONStorage(() => localStorage),
+  migrate: (persistedState, version) => {
+    const state = persistedState as Partial<StoreState> & { checkoutDraft?: CheckoutDraft; lastOrder?: OrderRecord | null };
+    if (!state.checkoutDepartment && state.checkoutDraft?.department) state.checkoutDepartment = state.checkoutDraft.department;
+    delete state.checkoutDraft;
+    delete state.lastOrder;
+    if (version < 1) {
+      const migrateOrder = (order: OrderRecord | null | undefined): OrderRecord | null => order ? {
+        ...order,
+        status: 'Pendiente de pago',
+        paymentMethod: 'Yape',
+        customer: { ...order.customer, payment: 'Yape' },
+        createdAt: order.createdAt ?? new Date().toISOString(),
+        expiresAt: order.expiresAt ?? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+      } : null;
+      return {
+        ...state,
+        orders: (state.orders ?? []).map((order) => migrateOrder(order)!).filter(Boolean)
+      } as StoreState;
+    }
+    return state as StoreState;
+  },
   partialize: (state) => ({
     cart: state.cart,
     wishlist: state.wishlist,
@@ -113,9 +134,8 @@ export const useStore = create<StoreState>()(persist((set) => ({
     currency: state.currency,
     theme: state.theme,
     coupon: state.coupon,
-    checkoutDraft: state.checkoutDraft,
-    orders: state.orders,
-    lastOrder: state.lastOrder
+    checkoutDepartment: state.checkoutDepartment,
+    orders: state.orders
   }) as StoreState
 }));
 

@@ -101,8 +101,10 @@ La propuesta C es la base predeterminada. La identidad no altera el contenido ni
 - CTA principal: **Agregar al carrito**
 - Confirmación: **Listo, ya está en tu carrito.**
 - Sin resultados: **No encontramos coincidencias. Prueba quitando un filtro.**
-- Precio: **S/ 3,499** · **o 12 cuotas de S/ 291.58** (cuando aplique)
-- Confianza: **Garantía local · Pago seguro · Envíos a todo el Perú**
+- Precio: **S/ 3,499**
+- Pedido: **Completa tus datos y envía la solicitud por WhatsApp; la web no crea ni guarda la orden**
+- Pago: **Yape manual al 935466580, coordinado por WhatsApp y confirmado tras verificar el abono**
+- Confianza: **Garantía local · Solicitud por WhatsApp · Verificación manual del pago**
 
 ---
 

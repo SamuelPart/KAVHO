@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CreditCard, Heart, Instagram, MapPin, Menu, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Truck, X, Youtube } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Heart, Instagram, MapPin, Menu, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Truck, X, Youtube } from 'lucide-react';
 import { products } from '../../data/products';
 import { formatPrice, useStore } from '../store';
 import { notify } from '../toast';
@@ -24,7 +24,7 @@ export function TopBar() {
     <div className="announcement-bar">
       <div className="container announcement-inner">
         <span><Sparkles size={13} /> Tecnología que encaja en tu vida.</span>
-        <div className="announcement-right"><span>Envíos a todo el Perú</span><span className="announce-divider" /><span>Compra segura, siempre</span><ArrowUpRight size={13} /></div>
+        <div className="announcement-right"><span>Envíos a todo el Perú</span><span className="announce-divider" /><span>Solo Yape · Pedidos por WhatsApp</span><ArrowUpRight size={13} /></div>
       </div>
     </div>
   );
@@ -179,8 +179,8 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           })}</div>
           <div className="drawer-benefit"><Truck size={16} /><span>{subtotal >= 500 ? '¡Tu envío estándar va por nuestra cuenta!' : `Te faltan ${formatPrice(500 - subtotal, currency)} para envío gratis`}</span></div>
           <div className="drawer-summary"><div><span>Subtotal</span><strong>{formatPrice(subtotal, currency)}</strong></div>{discount > 0 && <div className="discount-line"><span>Cupón KAVHO10</span><strong>−{formatPrice(discount, currency)}</strong></div>}<div className="drawer-total"><span>Total estimado</span><strong>{formatPrice(subtotal - discount, currency)}</strong></div><small>Envío calculado en el siguiente paso.</small></div>
-          <div className="drawer-ctas"><Link to="/checkout" className="button button-primary button-full" onClick={onClose}>Continuar al pago <ArrowRight size={17} /></Link><Link to="/carrito" className="button button-quiet button-full" onClick={onClose}>Ver carrito</Link><div className="secure-note"><ShieldCheck size={15} /> Pago protegido · Datos encriptados</div></div>
-        </> : <div className="drawer-empty"><div className="empty-bag"><ShoppingBag size={26} /></div><h3>Tu carrito está esperando</h3><p>Encuentra algo que te haga la vida más fácil.</p><Link to="/catalogo" className="button button-primary" onClick={onClose}>Explorar la tienda <ArrowRight size={16} /></Link><div className="drawer-perks"><span><PackageCheck size={15} /> Garantía local</span><span><CreditCard size={15} /> Pago seguro</span></div></div>}
+          <div className="drawer-ctas"><Link to="/checkout" className="button button-primary button-full" onClick={onClose}>Completar datos del pedido <ArrowRight size={17} /></Link><Link to="/carrito" className="button button-quiet button-full" onClick={onClose}>Ver carrito</Link><div className="secure-note"><ShieldCheck size={15} /> Yape manual · Solicitud por WhatsApp</div></div>
+        </> : <div className="drawer-empty"><div className="empty-bag"><ShoppingBag size={26} /></div><h3>Tu carrito está esperando</h3><p>Encuentra algo que te haga la vida más fácil.</p><Link to="/catalogo" className="button button-primary" onClick={onClose}>Explorar la tienda <ArrowRight size={16} /></Link><div className="drawer-perks"><span><PackageCheck size={15} /> Garantía local</span><span><Smartphone size={15} /> Yape manual</span></div></div>}
       </motion.aside>
     </>}
   </AnimatePresence>;
@@ -194,7 +194,7 @@ export function Footer() {
       <div className="footer-column"><h3>Estamos contigo</h3><Link to="/soporte">Centro de ayuda</Link><Link to="/soporte#garantias">Garantías y devoluciones</Link><Link to="/soporte#seguimiento">Rastrea tu pedido</Link><Link to="/nosotros">Sobre KAVHO</Link></div>
       <div className="footer-contact"><span className="footer-kicker">¿Lo vemos juntos?</span><h3>Personas reales.<br />Respuestas claras.</h3><a href="mailto:hola@kavho.pe">hola@kavho.pe <ArrowUpRight size={15} /></a><div className="footer-location"><MapPin size={15} /><span>Atención online<br /><small>Enviamos a todo el Perú</small></span></div></div>
     </div>
-    <div className="container footer-bottom"><span>© 2026 KAVHO Perú. Hecho para elegir mejor.</span><div className="footer-payment"><span>Visa</span><span>Mastercard</span><span>Yape</span><span>Plin</span></div><span className="footer-legal">Privacidad · Términos</span></div>
+    <div className="container footer-bottom"><span>© 2026 KAVHO Perú. Hecho para elegir mejor.</span><div className="footer-payment"><span>Yape</span><span>Pago manual</span></div><span className="footer-legal">Privacidad · Términos</span></div>
   </footer>;
 }
 

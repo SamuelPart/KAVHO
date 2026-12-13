@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BarChart3, Heart, Plus, Sparkles, Star, Truck } from 'lucide-react';
+import { ArrowRight, BarChart3, Heart, Plus, Smartphone, Sparkles, Star, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import type { Product } from '../../data/products';
@@ -87,9 +87,5 @@ export function PageIntro({ eyebrow, title, description, breadcrumb }: { eyebrow
 }
 
 export function TrustStrip() {
-  return <div className="trust-strip container"><div><Truck size={18} /><span><strong>Envíos a todo el Perú</strong><small>Gratis desde S/ 500</small></span></div><div><ShieldCheckIcon /><span><strong>Compra protegida</strong><small>Pagos seguros y verificados</small></span></div><div><Star size={17} /><span><strong>Garantía local</strong><small>Respaldo que sí responde</small></span></div></div>;
-}
-
-function ShieldCheckIcon() {
-  return <span className="trust-shield">✓</span>;
+  return <div className="trust-strip container"><div><Truck size={18} /><span><strong>Envíos a todo el Perú</strong><small>Gratis desde S/ 500</small></span></div><div><Smartphone size={18} /><span><strong>Pedidos por WhatsApp</strong><small>Yape manual coordinado</small></span></div><div><Star size={17} /><span><strong>Garantía local</strong><small>Respaldo que sí responde</small></span></div></div>;
 }

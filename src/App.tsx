@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { findProduct } from '../data/products';
 import { StoreShell } from './components/StoreShell';
 import { Link } from 'react-router-dom';
@@ -13,7 +13,6 @@ const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({
 const OffersPage = lazy(() => import('./pages/OffersPage').then((module) => ({ default: module.OffersPage })));
 const CartPage = lazy(() => import('./pages/CartPage').then((module) => ({ default: module.CartPage })));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((module) => ({ default: module.CheckoutPage })));
-const ConfirmationPage = lazy(() => import('./pages/CheckoutPage').then((module) => ({ default: module.ConfirmationPage })));
 const AccountPage = lazy(() => import('./pages/AccountPage').then((module) => ({ default: module.AccountPage })));
 const SupportPage = lazy(() => import('./pages/SupportPage').then((module) => ({ default: module.SupportPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
@@ -29,11 +28,11 @@ function SeoManager() {
       '/catalogo': ['Catálogo de tecnología | KAVHO', 'Encuentra tecnología seleccionada para trabajar, jugar y vivir conectado. Filtra y compara en KAVHO.'],
       '/comparar': ['Comparador técnico | KAVHO', 'Compara especificaciones, precios y disponibilidad de tus productos favoritos.'],
       '/ofertas': ['Ofertas y bundles | KAVHO', 'Ofertas honestas, bundles seleccionados y tecnología reacondicionada certificada.'],
-      '/carrito': ['Tu carrito | KAVHO', 'Revisa tu pedido, estima el envío y continúa al checkout seguro de KAVHO.'],
-      '/checkout': ['Checkout seguro | KAVHO', 'Completa tu pedido en KAVHO. Flujo de pago de demostración, sin cargos reales.'],
-      '/checkout/confirmacion': ['Pedido confirmado | KAVHO', 'Revisa el resumen de tu pedido y descarga el comprobante de demostración.'],
-      '/cuenta': ['Mi cuenta | KAVHO', 'Pedidos, favoritos y direcciones guardadas en tu espacio KAVHO.'],
-      '/soporte': ['Centro de ayuda | KAVHO', 'Rastrea tu pedido, revisa garantías o habla con el equipo KAVHO.'],
+      '/carrito': ['Tu carrito | KAVHO', 'Revisa los productos y continúa al formulario para enviar una solicitud por WhatsApp.'],
+      '/checkout': ['Solicitud de pedido por WhatsApp | KAVHO', 'Completa los datos y prepara el detalle. La web abre un mensaje para que tú lo envíes por WhatsApp y coordines el pago Yape.'],
+      '/checkout/confirmacion': ['Solicitud por WhatsApp | KAVHO', 'La web no registra ni confirma pedidos; prepara y envía tu solicitud a KAVHO por WhatsApp.'],
+      '/cuenta': ['Mi cuenta | KAVHO', 'Favoritos y direcciones locales. Las solicitudes enviadas por WhatsApp no se guardan en esta cuenta.'],
+      '/soporte': ['Centro de ayuda | KAVHO', 'Consulta cómo enviar solicitudes por WhatsApp, revisar garantías y contactar al equipo KAVHO.'],
       '/nosotros': ['Nuestra identidad | KAVHO', 'Conoce la identidad, el propósito y el sistema visual de KAVHO.']
     };
     const [title, description] = product ? [`${product.name} | KAVHO`, `${product.description} Precio ${product.price} soles. Garantía local y envío a todo el Perú.`] : titles[path] ?? ['KAVHO — Tecnología que encaja en tu vida', 'Tecnología elegida con criterio. Envíos a todo el Perú.'];
@@ -75,7 +74,7 @@ export default function App() {
             <Route path="/comparar" element={<ComparePage />} />
             <Route path="/ofertas" element={<OffersPage />} />
             <Route path="/carrito" element={<CartPage />} />
-            <Route path="/checkout/confirmacion" element={<ConfirmationPage />} />
+            <Route path="/checkout/confirmacion" element={<Navigate to="/checkout" replace />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/cuenta" element={<AccountPage />} />
             <Route path="/soporte" element={<SupportPage />} />

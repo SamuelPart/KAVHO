@@ -39,7 +39,7 @@ export function HomePage() {
         <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
         <Link to={`/producto/${heroProduct.slug}`} className="hero-image-wrap" aria-label={`Descubrir ${heroProduct.name}`}><AnimatePresence mode="wait"><motion.img key={heroProduct.id} src={heroProduct.image} alt={heroProduct.name} initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: .28 }} /></AnimatePresence></Link>
         <Link to={`/producto/${heroProduct.slug}`} className="hero-product-label"><span className="hero-product-dot" /><span><small>DESTACADO DE LA SEMANA</small><strong>{heroProduct.name}</strong></span><span className="hero-arrow"><ArrowUpRight size={17} /></span></Link>
-        <Link to={`/producto/${heroProduct.slug}`} className="hero-price-card"><span>Desde</span><strong>{formatPrice(heroProduct.price, currency)}</strong><small>12 cuotas disponibles</small></Link>
+        <Link to={`/producto/${heroProduct.slug}`} className="hero-price-card"><span>Desde</span><strong>{formatPrice(heroProduct.price, currency)}</strong><small>Pedido por WhatsApp · Yape manual</small></Link>
         <div className="hero-sticker"><Sparkles size={15} /><span>Descubre<br />tu siguiente<br /><b>upgrade</b></span></div>
         <div className="hero-index"><button aria-label="Producto destacado anterior" onClick={() => setHeroIndex((heroIndex + heroSlides.length - 1) % heroSlides.length)}><ChevronLeft size={13} /></button><span>0{heroIndex + 1}<i>/</i>0{heroSlides.length}</span><button aria-label="Siguiente producto destacado" onClick={() => setHeroIndex((heroIndex + 1) % heroSlides.length)}><ChevronRight size={13} /></button></div>
       </motion.div>
